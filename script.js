@@ -2,38 +2,51 @@ JavaScript
 
 document.addEventListener("DOMContentLoaded", function () {
 
-  // زر القائمة
-  const menuToggle = document.getElementById("menuToggle");
-  const mainNav = document.getElementById("mainNav");
+  // قائمة الهاتف
+  const menuBtn = document.getElementById("menuToggle");
+  const nav = document.getElementById("mainNav");
 
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", function () {
-      mainNav.classList.toggle("active");
+  if (menuBtn && nav) {
+    menuBtn.addEventListener("click", function () {
+      nav.classList.toggle("active");
     });
   }
 
-  // رسالة أزرار المعلومات
+  // الانتقال إلى الأقسام
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      const target = document.querySelector(link.getAttribute("href"));
+
+      if (target) {
+        event.preventDefault();
+        target.scrollIntoView({ behavior: "smooth" });
+
+        if (nav) nav.classList.remove("active");
+      }
+    });
+  });
+
+  // أزرار المعلومات
   const message = document.getElementById("toolMessage");
 
-  document.addEventListener("click", function (event) {
+  document.querySelectorAll("[data-info]").forEach(function (button) {
+    button.addEventListener("click", function () {
 
-    const button = event.target.closest("button[data-info]");
+      if (!message) return;
 
-    if (!button || !message) return;
+      if (button.dataset.info === "free") {
+        message.textContent =
+          "تابع المهام والفعاليات الرسمية للحصول على المكافآت المجانية.";
+      }
 
-    if (button.dataset.info === "free") {
-      message.textContent =
-        "تابع المهام اليومية والفعاليات الرسمية للحصول على المكافآت.";
-    }
+      if (button.dataset.info === "paid") {
+        message.textContent =
+          "اشترِ الجواهر من المتجر الرسمي داخل اللعبة.";
+      }
 
-    if (button.dataset.info === "paid") {
-      message.textContent =
-        "اشترِ الجواهر من المتجر الرسمي داخل اللعبة.";
-    }
-
-    message.style.display = "block";
+      message.style.display = "block";
+    });
   });
 
   console.log("ABDONI GAMES 2026 READY");
-
 });
